@@ -1,0 +1,120 @@
+/* ===== HERO (versão com banner à direita) ===== */
+
+/* 1) Destaque da primeira linha do H1 */
+.destaque{
+  color:#00a2ff;
+  text-transform:uppercase;
+}
+
+/* 2) Layout em grid para a primeira seção (sem usar #hero) */
+.hero{
+  padding:64px 0 48px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+/* grid em duas colunas: texto (1.1) | imagem (0.9) */
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:28px;
+  align-items:center;
+}
+
+/* 3) Coluna da direita como banner (background-image) */
+.hero-side{
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,.12);
+  min-height:520px;              /* altura do banner no desktop */
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  position:relative;
+  isolation:isolate;
+}
+
+/* selo/etiqueta sobre o banner (opcional) */
+.hero-side .badge{
+  position:absolute;
+  left:16px; bottom:16px;
+  background:rgba(1,40,67,.85);
+  border:1px solid rgba(255,255,255,.12);
+  padding:12px 14px;
+  border-radius:12px;
+  font-size:13px;
+}
+
+/* 4) Ajustes de tipografia do H1 para caber bem com a coluna ao lado */
+.h1{
+  /* mantém seu base e garante boa largura de leitura */
+  max-width:16ch;
+}
+
+/* 5) Responsivo */
+@media (max-width:900px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .hero-side{ order:-1; min-height:320px; }
+}
+
+/* 6) Importante:
+   Se você tiver usado antes o modelo com background absoluto (#hero.hero + .hero-media),
+   não use id="hero" nessa seção. Assim, as regras abaixo NÃO entram em conflito.
+   Caso você já tenha id="hero" e queira garantir que este layout prevaleça,
+   pode neutralizar as antigas assim:
+
+#hero.hero{ position:static; min-height:auto; border-bottom:1px solid rgba(255,255,255,.1); }
+.hero-media,.hero-overlay{ display:none !important; }
+*/
+
+
+/* ===== RODAPÉ ===== */
+.hmr-footer{
+  position:relative; isolation:isolate;
+  padding:24px 0 16px;
+  border-top:1px solid rgba(255,255,255,.10);
+  background:
+    radial-gradient(1000px 500px at -10% -20%, rgba(0,162,255,.10), transparent 60%),
+    linear-gradient(180deg, rgba(0,0,0,.80), rgba(0,0,0,.65));
+}
+.hmr-footer__wrap{
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+}
+.hmr-footer__brand{ display:flex; align-items:center; gap:12px; }
+.hmr-footer__logo{ width:36px; height:36px; border-radius:8px; object-fit:cover; }
+.hmr-footer__name{
+  font-family:"League Spartan",sans-serif; font-weight:900; letter-spacing:.6px; line-height:1;
+}
+.hmr-footer__tag{ font-size:12px; opacity:.85; }
+
+/* Social */
+.hmr-footer__social{ display:flex; gap:12px; flex-wrap:wrap; }
+.hmr-social{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:10px 14px; border-radius:999px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14);
+  font-weight:700; transition:transform .15s ease, filter .15s ease, background .15s ease;
+}
+.hmr-social svg{ width:20px; height:20px; display:block; }
+.hmr-social:hover{ transform:translateY(-2px); filter:brightness(1.05); }
+
+/* Cores por rede */
+.hmr-social--ig{ color:#fff; }
+.hmr-social--ig:hover{ background:linear-gradient(90deg, #d6249f, #285AEB); }
+
+.hmr-social--wa{ color:#eafff3; border-color:rgba(0,255,120,.25); }
+.hmr-social--wa:hover{ background:linear-gradient(90deg, #25D366, #128C7E); }
+
+/* Linha inferior */
+.hmr-footer__bottom{
+  margin-top:18px; padding-top:12px;
+  border-top:1px dashed rgba(255,255,255,.14);
+}
+.hmr-footer__bottomWrap{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  font-size:12px; opacity:.9;
+}
+
+/* Responsivo */
+@media (max-width:780px){
+  .hmr-footer__wrap{ flex-direction:column; align-items:flex-start; }
+  .hmr-footer__bottomWrap{ flex-direction:column; align-items:flex-start; gap:6px; }
+}
