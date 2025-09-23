@@ -19,8 +19,8 @@
     :root{
       --blue:#00a2ff; --white:#ffffff; --gold:#dbbc62; --navy:#012843;
       --bgStart:#000000; --bgEnd:#2b474b;
-      --blue-soft:#4dc2ff; /* S4 e S6 */
-      --blue-light:#4dc2ff; --blue-dark:#0076c7; /* S5 */
+      --blue-soft:#4dc2ff;
+      --blue-light:#4dc2ff; --blue-dark:#0076c7;
     }
     *{box-sizing:border-box;margin:0;padding:0}
     html,body{
@@ -31,54 +31,6 @@
     a{color:inherit;text-decoration:none}
     img{max-width:100%;display:block}
     .container{width:min(1120px,92%);margin-inline:auto}
-
-/* ===== RODAPÉ ===== */
-.hmr-footer{
-  position:relative; isolation:isolate;
-  padding:24px 0 16px;
-  border-top:1px solid rgba(255,255,255,.10);
-  background:
-    radial-gradient(1000px 500px at -10% -20%, rgba(0,162,255,.10), transparent 60%),
-    linear-gradient(180deg, rgba(0,0,0,.80), rgba(0,0,0,.65));
-  text-align:center;
-}
-.hmr-footer__wrap{
-  display:flex; flex-direction:column;
-  align-items:center; justify-content:center;
-  gap:18px;
-}
-.hmr-footer__brand{ display:flex; flex-direction:column; align-items:center; gap:8px; }
-.hmr-footer__logo{ width:40px; height:40px; border-radius:8px; object-fit:cover; }
-.hmr-footer__name{
-  font-family:"League Spartan",sans-serif; font-weight:900; letter-spacing:.6px; line-height:1;
-}
-.hmr-footer__tag{ font-size:12px; opacity:.85; }
-
-/* Social */
-.hmr-footer__social{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
-.hmr-social{
-  display:inline-flex; align-items:center; gap:10px;
-  padding:10px 14px; border-radius:999px;
-  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14);
-  font-weight:700; transition:transform .15s ease, filter .15s ease, background .15s ease;
-}
-.hmr-social svg{ width:20px; height:20px; display:block; }
-.hmr-social:hover{ transform:translateY(-2px); filter:brightness(1.05); }
-
-/* Cores por rede */
-.hmr-social--ig:hover{ background:linear-gradient(90deg, #d6249f, #285AEB); }
-.hmr-social--wa:hover{ background:linear-gradient(90deg, #25D366, #128C7E); }
-
-/* Linha inferior */
-.hmr-footer__bottom{
-  margin-top:18px; padding-top:12px;
-  border-top:1px dashed rgba(255,255,255,.14);
-}
-.hmr-footer__bottomWrap{
-  display:flex; flex-direction:column; align-items:center; gap:6px;
-  font-size:12px; opacity:.9;
-}
-
 
     /* ===== BOTÕES ===== */
     .btn{
@@ -93,7 +45,7 @@
 
     /* ===== HEADER ===== */
     header.site{
-      position:sticky; top:0; z-index:50;
+      position:sticky; top:0; z-index:10000;
       background:linear-gradient(160deg,rgba(0,0,0,.85),rgba(43,71,75,.85));
       backdrop-filter:saturate(140%) blur(10px);
       border-bottom:1px solid rgba(255,255,255,.08);
@@ -108,27 +60,36 @@
       font-family:"League Spartan",sans-serif;font-weight:900;letter-spacing:.7px;line-height:1;font-size:15px
     }
     .slogan{display:block;font-size:11px;opacity:.85;line-height:1.1}
-    nav.menu{display:flex;gap:8px}
-    .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;border-radius:6px}
-    .menu-toggle svg{width:24px;height:24px;stroke:#fff}
 
+    nav.menu{
+      display:flex;gap:8px;align-items:center;
+    }
+
+    .menu-toggle{
+      display:none;background:none;border:none;cursor:pointer;padding:6px;border-radius:8px;
+      color:#fff
+    }
+    .menu-toggle svg{width:26px;height:26px;stroke:currentColor}
+
+    /* ===== CORREÇÃO: NAV MOBILE DROPDOWN ===== */
     @media (max-width:900px){
-      nav.menu{display:none}
-      .menu-toggle{display:block;position:absolute;right:12px;top:50%;transform:translateY(-50%)}
-      .nav{justify-content:center}
-      .brand{margin:auto;text-align:center;flex-direction:column;gap:4px}
-      .brand img{margin:auto}
+      .nav{justify-content:space-between}
+      .brand{display:flex;align-items:center;gap:10px}
+      nav.menu{
+        position:absolute; top:100%; right:8px; left:8px;
+        display:none; flex-direction:column; gap:10px;
+        background:linear-gradient(180deg, rgba(5,12,25,.95), rgba(5,12,25,.88));
+        border:1px solid rgba(255,255,255,.12); border-radius:12px;
+        padding:12px;
+      }
+      nav.menu.is-open{ display:flex; }
+      .menu-toggle{ display:inline-grid; place-items:center; }
     }
 
     /* ===== SEÇÃO 1 — HERO ===== */
     .hero{padding:40px 0 32px;border-bottom:1px solid rgba(255,255,255,.1)}
-    .hero-grid{
-      display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start
-    }
-    .eyebrow{
-      color:var(--gold);font-weight:800;letter-spacing:.8px;text-transform:uppercase;
-      font-size:12px;margin-bottom:4px
-    }
+    .hero-grid{ display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start }
+    .eyebrow{ color:var(--gold);font-weight:800;letter-spacing:.8px;text-transform:uppercase; font-size:12px;margin-bottom:4px }
     .h1{
       font-family:"League Spartan",sans-serif;font-weight:900;line-height:1.05;letter-spacing:.2px;
       font-size:clamp(30px,5.5vw,56px);margin:8px 0 8px;max-width:16ch;
@@ -148,16 +109,10 @@
       background:rgba(1,40,67,.85);border:1px solid rgba(255,255,255,.12);
       padding:10px 14px;border-radius:12px;font-size:13px;
     }
-    .anim-hero{
-      opacity:0;transform:translateY(20px) scale(1.03);
-      will-change:transform,opacity;
-      animation:heroImgIn 800ms cubic-bezier(.22,.61,.36,1) 120ms forwards;
-      filter:saturate(105%);
-    }
+    .anim-hero{ opacity:0;transform:translateY(20px) scale(1.03); will-change:transform,opacity;
+      animation:heroImgIn 800ms cubic-bezier(.22,.61,.36,1) 120ms forwards; filter:saturate(105%); }
     @keyframes heroImgIn{to{opacity:1;transform:translateY(0) scale(1);}}
-    @media (prefers-reduced-motion:reduce){
-      .anim-hero{animation:none!important;opacity:1!important;transform:none!important;}
-    }
+    @media (prefers-reduced-motion:reduce){ .anim-hero{animation:none!important;opacity:1!important;transform:none!important;} }
     @media (max-width:900px){
       .hero-grid{grid-template-columns:1fr}
       .hero-copy{ text-align:center; justify-self:center; display:grid; justify-items:center; }
@@ -211,13 +166,8 @@
       display:grid; grid-template-columns:64px 1fr; align-items:center; gap:16px;
       padding:clamp(18px,2.6vw,26px);
     }
-    .hmr-oferta__icon{
-      width:64px; height:64px; border-radius:16px;
-      display:grid; place-items:center;
-      color:var(--of-accent-1);
-      background:rgba(255,255,255,.04);
-      border:1px solid rgba(255,255,255,.10);
-    }
+    .hmr-oferta__icon{ width:64px; height:64px; border-radius:16px; display:grid; place-items:center; color:var(--of-accent-1);
+      background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.10); }
     .hmr-oferta__icon svg{ width:30px; height:30px; display:block; }
     .hmr-oferta__text{ font-size:clamp(15px,1.6vw,18px); line-height:1.6; color:rgba(255,255,255,.95); margin:0; }
     .hmr-oferta__cta{ display:flex; justify-content:center; margin-top:clamp(22px,4vw,34px); }
@@ -247,10 +197,7 @@
       overflow:hidden;
       isolation:isolate;
     }
-    .hmr-s3__mark{
-      position:absolute; left:max(-8vw,-120px); top:50%; transform:translateY(-50%);
-      opacity:.10; filter:drop-shadow(0 18px 60px rgba(0,0,0,.45)); pointer-events:none; z-index:0;
-    }
+    .hmr-s3__mark{ position:absolute; left:max(-8vw,-120px); top:50%; transform:translateY(-50%); opacity:.10; filter:drop-shadow(0 18px 60px rgba(0,0,0,.45)); pointer-events:none; z-index:0; }
     .hmr-s3__mark img{ display:block; width: clamp(260px, 36vw, 520px); height:auto; }
 
     .hmr-s3__wrap{
@@ -259,8 +206,7 @@
       display:grid; grid-template-columns: 1.05fr .95fr;
       gap:clamp(18px,3.6vw,40px);
       align-items:start;
-      position:relative;
-      z-index:1;
+      position:relative; z-index:1;
       padding-left: clamp(0px, 6vw, 80px);
     }
     .hmr-s3__title{
@@ -316,234 +262,90 @@
     }
 
     @media (max-width: 980px){
-      .hmr-s3__wrap{
-        grid-template-columns:1fr;
-        padding-left: min(6vw, 32px);
-      }
+      .hmr-s3__wrap{ grid-template-columns:1fr; padding-left: min(6vw, 32px); }
       .hmr-s3__title{ max-width: 18ch; }
     }
     @media (max-width: 720px){
-      .hmr-s3__mark{
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%,-50%);
-        opacity:.08;
-        z-index:0;
-      }
+      .hmr-s3__mark{ left: 50%; top: 50%; transform: translate(-50%,-50%); opacity:.08; z-index:0; }
       .hmr-s3__mark img{ width: clamp(340px, 95vw, 520px); }
-
       .hmr-s3__inner{ width: min(360px, 88%); margin: 0 auto; }
-
-      .hmr-s3__wrap{
-        padding-left: 0;
-        justify-items: center;
-      }
+      .hmr-s3__wrap{ padding-left: 0; justify-items: center; }
       .hmr-s3__title{ text-align:center; }
       .hmr-s3__stack{ width:100%; }
     }
 
     /* ===== SEÇÃO 4 — Como marcar consultoria ===== */
-    .hmr-s4{
-      position:relative;
-      z-index:1;
-      padding: clamp(60px,7vw,110px) 0;
-      background:
-        radial-gradient(1200px 600px at 50% -10%, rgba(0,162,255,.12), transparent 60%),
-        linear-gradient(180deg, rgba(0,0,0,.9), rgba(2,28,44,1));
-      border-top:1px solid rgba(255,255,255,.08);
-      border-bottom:1px solid rgba(255,255,255,.08);
-      overflow:hidden;
-      isolation:isolate;
-    }
+    .hmr-s4{ position:relative; z-index:1; padding: clamp(60px,7vw,110px) 0;
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(0,162,255,.12), transparent 60%), linear-gradient(180deg, rgba(0,0,0,.9), rgba(2,28,44,1));
+      border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08); overflow:hidden; isolation:isolate;}
     .hmr-s4__title{
-      font-family:"League Spartan",sans-serif;
-      font-weight:900; line-height:1.05; letter-spacing:.2px;
-      text-align:center; font-size:clamp(26px,4.6vw,40px);
-      margin:0 0 clamp(28px,4vw,36px);
+      font-family:"League Spartan",sans-serif;font-weight:900; line-height:1.05; letter-spacing:.2px;
+      text-align:center; font-size:clamp(26px,4.6vw,40px); margin:0 0 clamp(28px,4vw,36px);
     }
-    .hmr-s4__grid{
-      display:grid; grid-template-columns:repeat(3,1fr);
-      gap:clamp(14px,2vw,20px);
-      position:relative; z-index:1;
-    }
+    .hmr-s4__grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,2vw,20px); position:relative; z-index:1; }
     @media (max-width:859px){ .hmr-s4__grid{ grid-template-columns:1fr; } }
-    .hmr-s4__pill{
-      --pill-stroke: rgba(255,255,255,.18);
-      --pill-bg: rgba(255,255,255,.06);
-      position:relative;
-      background:var(--pill-bg);
-      border:1px solid var(--pill-stroke);
-      border-radius:9999px;
-      padding:18px clamp(16px,2.2vw,26px);
-      text-align:center;
-    }
-    .hmr-s4__badge{
-      position:absolute; top:-14px; left:50%; transform:translateX(-50%);
-      width:32px; height:32px; border-radius:50%;
-      display:grid; place-items:center;
-      font-weight:800; font-size:14px;
-      background:radial-gradient(90% 90% at 30% 20%, rgba(77,194,255,.8), rgba(0,162,255,1));
-      color:#001521; border:2px solid rgba(255,255,255,.85);
-      box-shadow:0 8px 20px rgba(0,162,255,.25);
-    }
-    .hmr-s4__step-title{
-      font-weight:800; font-size:clamp(15px,1.6vw,17px);
-      color:var(--blue-soft); margin:6px 0 4px;
-    }
+    .hmr-s4__pill{ --pill-stroke: rgba(255,255,255,.18); --pill-bg: rgba(255,255,255,.06);
+      position:relative; background:var(--pill-bg); border:1px solid var(--pill-stroke);
+      border-radius:9999px; padding:18px clamp(16px,2.2vw,26px); text-align:center; }
+    .hmr-s4__badge{ position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+      width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:14px;
+      background:radial-gradient(90% 90% at 30% 20%, rgba(77,194,255,.8), rgba(0,162,255,1)); color:#001521; border:2px solid rgba(255,255,255,.85); box-shadow:0 8px 20px rgba(0,162,255,.25); }
+    .hmr-s4__step-title{ font-weight:800; font-size:clamp(15px,1.6vw,17px); color:var(--blue-soft); margin:6px 0 4px; }
     .hmr-s4__text{ font-size:clamp(14px,1.5vw,16px); color:rgba(255,255,255,.92); }
-    .hmr-s4__cta{
-      display:flex;
-      justify-content:center;
-      margin-top: clamp(28px,4.6vw,40px);
-    }
+    .hmr-s4__cta{ display:flex; justify-content:center; margin-top: clamp(28px,4.6vw,40px); }
     .hmr-s4__btn{
       display:inline-flex; align-items:center; gap:12px;
       background:linear-gradient(90deg, var(--blue) 0%, var(--blue-soft) 100%);
-      color:#001521; font-weight:900;
-      border:none; border-radius:9999px;
-      padding:16px 28px;
-      text-decoration:none;
+      color:#001521; font-weight:900; border:none; border-radius:9999px; padding:16px 28px; text-decoration:none;
       transition:transform .15s ease, filter .15s ease;
     }
     .hmr-s4__btn:hover{ transform:translateY(-2px); filter:brightness(1.05); }
-    @media (max-width:720px){
-      .hmr-s4__inner{ width:min(360px,88%); margin:0 auto; }
-      .hmr-s4__cta{ justify-content:center; }
-    }
+    @media (max-width:720px){ .hmr-s4__inner{ width:min(360px,88%); margin:0 auto; } .hmr-s4__cta{ justify-content:center; } }
 
     /* ===== SEÇÃO 5 — Mensagem destaque ===== */
-    .hmr-s5{
-      position:relative;
-      z-index:2;
-      padding: clamp(56px, 6vw, 84px) 0;
-      border-top:1px solid rgba(255,255,255,.08);
-      border-bottom:1px solid rgba(255,255,255,.08);
-      background:
-        radial-gradient(1100px 520px at 50% -15%, rgba(0,162,255,.10), transparent 60%),
-        linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.6));
-      overflow:hidden;
-    }
+    .hmr-s5{ position:relative; z-index:2; padding: clamp(56px, 6vw, 84px) 0; border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08);
+      background: radial-gradient(1100px 520px at 50% -15%, rgba(0,162,255,.10), transparent 60%), linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.6)); overflow:hidden; }
     .hmr-s5__wrap{ width:min(980px,92%); margin:0 auto; }
     .hmr-s5__inner{ position:relative; width:100%; }
-
-    .hmr-s5__badge{
-      position:absolute;
-      left:50%; top:0;
-      transform:translate(-50%,-50%);
-      width: clamp(64px, 8.2vw, 92px);
-      height: clamp(64px, 8.2vw, 92px);
-      border-radius:50%;
-      background: linear-gradient(135deg, var(--blue), var(--blue-light));
-      border:2px solid rgba(255,255,255,.22);
-      display:grid; place-items:center;
-      box-shadow: 0 16px 40px rgba(0,0,0,.45);
-      z-index:2;
-    }
+    .hmr-s5__badge{ position:absolute; left:50%; top:0; transform:translate(-50%,-50%); width: clamp(64px, 8.2vw, 92px); height: clamp(64px, 8.2vw, 92px); border-radius:50%;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light)); border:2px solid rgba(255,255,255,.22); display:grid; place-items:center; box-shadow: 0 16px 40px rgba(0,0,0,.45); z-index:2; }
     .hmr-s5__badge img{ width:60%; height:auto; display:block; filter:drop-shadow(0 2px 8px rgba(0,162,255,.35)); }
-
-    .hmr-s5__pill{
-      background: linear-gradient(90deg, var(--blue-light) 0%, var(--blue-dark) 100%);
-      border:1px solid rgba(255,255,255,.18);
-      border-radius:22px;
-      padding: clamp(22px, 3.2vw, 34px) clamp(18px, 3vw, 28px);
-      text-align:center;
-      box-shadow: 0 18px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15);
-      position:relative;
-      z-index:1;
-    }
+    .hmr-s5__pill{ background: linear-gradient(90deg, var(--blue-light) 0%, var(--blue-dark) 100%); border:1px solid rgba(255,255,255,.18);
+      border-radius:22px; padding: clamp(22px, 3.2vw, 34px) clamp(18px, 3vw, 28px); text-align:center;
+      box-shadow: 0 18px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15); position:relative; z-index:1;}
     .hmr-s5__text{
-      font-family:"League Spartan",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-      font-weight:900;
-      line-height:1.3;
-      font-size: clamp(18px, 2.6vw, 28px);
-      letter-spacing:.2px;
-      color: var(--white);
-      text-shadow:0 2px 10px rgba(0,0,0,.25);
-      text-transform: uppercase;
+      font-family:"League Spartan",system-ui,-apple-system,Segoe UI,Roboto,sans-serif; font-weight:900; line-height:1.3;
+      font-size: clamp(18px, 2.6vw, 28px); letter-spacing:.2px; color: var(--white); text-shadow:0 2px 10px rgba(0,0,0,.25); text-transform: uppercase;
     }
-    @media (max-width:720px){
-      .hmr-s5__wrap{ width:min(360px, 88%); }
-      .hmr-s5{ margin-top:-40px; }
-      .hmr-s5__pill{ border-radius:18px; }
-    }
+    @media (max-width:720px){ .hmr-s5__wrap{ width:min(360px, 88%); } .hmr-s5{ margin-top:-40px; } .hmr-s5__pill{ border-radius:18px; } }
 
     /* ===== SEÇÃO 6 — Fluxograma ===== */
-    .hmr-s6{
-      position:relative;
-      padding: clamp(52px,7vw,96px) 0 clamp(60px,8vw,110px);
-      border-top:1px solid rgba(255,255,255,.08);
-      border-bottom:1px solid rgba(255,255,255,.08);
-    }
+    .hmr-s6{ position:relative; padding: clamp(52px,7vw,96px) 0 clamp(60px,8vw,110px); border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08); }
     .hmr-s6__wrap{ position:relative; }
-    .hmr-s6__titleWrap{
-      margin:0 auto clamp(46px,6vw,70px);
-      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
-      border:1px solid rgba(255,255,255,.15);
-      border-radius:28px;
-      padding:22px clamp(20px,3vw,30px);
-      width:max(320px,min(860px,86%));
-      box-shadow:0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.2);
-      text-align:center;
-      position:relative;
-    }
-    .hmr-s6__title{
-      font-family:"League Spartan",sans-serif;
-      font-weight:900; letter-spacing:.2px; line-height:1.06;
-      font-size:clamp(26px,4.8vw,44px);
-    }
+    .hmr-s6__titleWrap{ margin:0 auto clamp(46px,6vw,70px); background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.15); border-radius:28px; padding:22px clamp(20px,3vw,30px); width:max(320px,min(860px,86%));
+      box-shadow:0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.2); text-align:center; position:relative; }
+    .hmr-s6__title{ font-family:"League Spartan",sans-serif; font-weight:900; letter-spacing:.2px; line-height:1.06; font-size:clamp(26px,4.8vw,44px); }
     .hmr-s6__title .hl{ color:var(--blue); }
     .hmr-s6__subtitle{ font-size:14px; opacity:.85; margin-top:8px; }
-
-    .pin{ position:absolute; width:14px; height:14px; border-radius:50%;
-      background:var(--blue); border:3px solid #bfe7ff; box-shadow:0 0 0 4px rgba(0,162,255,.15);
-      transform:translate(-50%,-50%); pointer-events:none;
-    }
+    .pin{ position:absolute; width:14px; height:14px; border-radius:50%; background:var(--blue); border:3px solid #bfe7ff; box-shadow:0 0 0 4px rgba(0,162,255,.15);
+      transform:translate(-50%,-50%); pointer-events:none; }
     .hmr-s6__pinTop{ top: calc(100% + 18px); left:50%; }
-
-    .hmr-s6__svg{
-      position:absolute; inset:0 auto auto 0;
-      width:100%; overflow:visible; pointer-events:none;
-    }
-    .hmr-s6__line{ fill:none; stroke:url(#s6-grad); stroke-width:3.5;
-      filter:drop-shadow(0 6px 16px rgba(0,162,255,.25));
-    }
+    .hmr-s6__svg{ position:absolute; inset:0 auto auto 0; width:100%; overflow:visible; pointer-events:none; }
+    .hmr-s6__line{ fill:none; stroke:url(#s6-grad); stroke-width:3.5; filter:drop-shadow(0 6px 16px rgba(0,162,255,.25)); }
     .hmr-s6__dot{ fill:#bfe7ff; stroke:var(--blue); stroke-width:3; }
-
-    .hmr-s6__grid{
-      display:grid; grid-template-columns:repeat(3,1fr);
-      gap:clamp(14px,2.4vw,22px);
-      margin-top: clamp(24px,4vw,36px);
-      position:relative;
-    }
-    .hmr-s6__card{
-      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
-      border:1px solid rgba(255,255,255,.14);
-      border-radius:18px;
-      padding: clamp(18px,2.4vw,24px);
-      box-shadow:0 12px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18);
-      position:relative;
-    }
+    .hmr-s6__grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,2.4vw,22px); margin-top: clamp(24px,4vw,36px); position:relative; }
+    .hmr-s6__card{ background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.14);
+      border-radius:18px; padding: clamp(18px,2.4vw,24px); box-shadow:0 12px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18); position:relative; }
     .hmr-s6__head{ display:flex; align-items:start; gap:12px; }
-    .hmr-s6__icon{
-      width:40px; height:40px; flex:0 0 auto;
-      display:grid; place-items:center;
-      border-radius:10px;
-      background:rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.12);
-    }
+    .hmr-s6__icon{ width:40px; height:40px; flex:0 0 auto; display:grid; place-items:center; border-radius:10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); }
     .hmr-s6__icon img{ width:26px; height:26px; }
     .hmr-s6__q{ font-weight:800; color:#e8f6ff; line-height:1.35; font-size:clamp(16px,1.65vw,18px); }
     .hmr-s6__p{ margin-top:10px; color:rgba(255,255,255,.88); font-size:15px; }
-
-    .hmr-s6__note, .hmr-s6__note2{
-      text-align:center; margin-top: clamp(22px,3.6vw,30px);
-      font-size:clamp(15px,1.7vw,18px); color:rgba(255,255,255,.92);
-    }
+    .hmr-s6__note, .hmr-s6__note2{ text-align:center; margin-top: clamp(22px,3.6vw,30px); font-size:clamp(15px,1.7vw,18px); color:rgba(255,255,255,.92); }
     .hmr-s6__note .em{ color:var(--blue-soft); font-weight:800; }
     .hmr-s6__note2 .em{ color:var(--blue); font-weight:900; }
-
     .hmr-s6__arrowDown{ display:none !important; }
-
     @media (max-width:720px){
       .hmr-s6__svg, .hmr-s6__pinTop{ display:none !important; }
       .hmr-s6__grid{
@@ -551,121 +353,45 @@
         width:min(360px,88%); margin:0 auto;
         background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
         border:1px solid rgba(255,255,255,.18);
-        border-radius:20px;
-        padding:18px 16px;
+        border-radius:20px; padding:18px 16px;
         box-shadow:0 18px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.16);
       }
       .hmr-s6__card{ border-radius:14px; }
-      .hmr-s6__arrowDown{
-        display:grid !important;
-        place-items:center;
-        margin:6px 0 10px;
-      }
-      .hmr-s6__arrowDown svg{
-        width:30px; height:30px; opacity:.95;
-        filter: drop-shadow(0 4px 10px rgba(0,162,255,.35));
-      }
+      .hmr-s6__arrowDown{ display:grid !important; place-items:center; margin:6px 0 10px; }
+      .hmr-s6__arrowDown svg{ width:30px; height:30px; opacity:.95; filter: drop-shadow(0 4px 10px rgba(0,162,255,.35)); }
     }
 
     /* ===== SEÇÃO 7 — “Novo olhar” ===== */
-    .s7{
-      position:relative; isolation:isolate;
-      padding:20px 0 clamp(36px,5.5vw,56px); /* topo fixo em 20px */
-      overflow:hidden;
-      border-top:1px solid rgba(255,255,255,.08);
-      border-bottom:1px solid rgba(255,255,255,.08);
-    }
-    .s7__wrap{
-      width:min(1120px,92%);
-      margin:0 auto;
-      display:grid;
-      grid-template-columns: 1.1fr 1fr;
-      align-items:center;
-      gap:clamp(14px,3.6vw,40px);
-      position:relative;
-      z-index:2;
-    }
-    .s7__mark{
-      position:absolute;
-      top:0; right:0;
-      transform:translate(25%,-25%);
-      opacity:.08;
-      z-index:0;
-      pointer-events:none;
-    }
-    .s7__mark img{
-      width: clamp(280px, 36vw, 440px);
-      height:auto;
-      display:block;
-      filter: drop-shadow(0 14px 40px rgba(0,0,0,.35));
-    }
+    .s7{ position:relative; isolation:isolate; padding:20px 0 clamp(36px,5.5vw,56px); overflow:hidden; border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08); }
+    .s7__wrap{ width:min(1120px,92%); margin:0 auto; display:grid; grid-template-columns: 1.1fr 1fr; align-items:center; gap:clamp(14px,3.6vw,40px); position:relative; z-index:2; }
+    .s7__mark{ position:absolute; top:0; right:0; transform:translate(25%,-25%); opacity:.08; z-index:0; pointer-events:none; }
+    .s7__mark img{ width: clamp(280px, 36vw, 440px); height:auto; display:block; filter: drop-shadow(0 14px 40px rgba(0,0,0,.35)); }
     .s7__figure{ position:relative; align-self:end; }
-    .s7__img{
-      max-height: clamp(320px,48vw,620px);
-      object-fit:contain;
-      -webkit-mask-image: linear-gradient(180deg,#000 0 92%, transparent 100%);
-              mask-image: linear-gradient(180deg,#000 0 92%, transparent 100%);
-    }
+    .s7__img{ max-height: clamp(320px,48vw,620px); object-fit:contain; -webkit-mask-image: linear-gradient(180deg,#000 0 92%, transparent 100%); mask-image: linear-gradient(180deg,#000 0 92%, transparent 100%); }
     .s7__text{ position:relative; z-index:2; }
-    .s7__title{
-      font-family:"League Spartan",sans-serif;
-      font-weight:900; line-height:1.06; letter-spacing:.2px;
-      font-size: clamp(26px,4.8vw,44px);
-      margin-bottom:14px;
-    }
+    .s7__title{ font-family:"League Spartan",sans-serif; font-weight:900; line-height:1.06; letter-spacing:.2px; font-size: clamp(26px,4.8vw,44px); margin-bottom:14px; }
     .s7__title .hl{ color:var(--blue); }
-    .s7__lead, .s7__body{
-      font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
-      font-size: clamp(15px,1.9vw,18px);
-      color:rgba(255,255,255,.92);
-    }
+    .s7__lead, .s7__body{ font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; font-size: clamp(15px,1.9vw,18px); color:rgba(255,255,255,.92); }
     .s7__lead{ margin-bottom:14px; max-width:46ch; }
     .s7__body{ font-weight:700; max-width:50ch; }
     .s7__body .hl{ color:var(--blue); font-weight:900; }
-    .s7__eye{
-      position:absolute; inset:0; z-index:1; pointer-events:none;
-      transform:translate(-6%, -8%);
-      opacity:.45;
-    }
-    .s7__eye path, .s7__eye circle{
-      fill:none; stroke:var(--blue-soft); stroke-width:2;
-    }
-    .s7__bar{
-      position:absolute; left:0; right:0; bottom:0;
-      height: clamp(16px,2vw,26px);
-      background:linear-gradient(90deg,var(--blue),var(--blue-soft));
-      z-index:0;
-    }
+    .s7__eye{ position:absolute; inset:0; z-index:1; pointer-events:none; transform:translate(-6%, -8%); opacity:.45; }
+    .s7__eye path, .s7__eye circle{ fill:none; stroke:var(--blue-soft); stroke-width:2; }
+    .s7__bar{ position:absolute; left:0; right:0; bottom:0; height: clamp(16px,2vw,26px); background:linear-gradient(90deg,var(--blue),var(--blue-soft)); z-index:0; }
     @media (max-width:980px){
       .s7{ padding:20px 0 34px; }
-      .s7__wrap{
-        grid-template-columns:1fr;
-        gap:18px;
-        width:min(400px, 90%);
-        padding:18px 16px;
-        border:1px solid rgba(255,255,255,.16);
-        border-radius:18px;
-        background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
-        box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
-      }
-      .s7__mark{
-        top:8px; right:8px;
-        transform:none;
-        opacity:.08;
-      }
+      .s7__wrap{ grid-template-columns:1fr; gap:18px; width:min(400px, 90%); padding:18px 16px; border:1px solid rgba(255,255,255,.16); border-radius:18px;
+        background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+      .s7__mark{ top:8px; right:8px; transform:none; opacity:.08; }
       .s7__mark img{ width:150px; filter:none; }
       .s7__figure{ order:1; justify-self:center; }
-      .s7__img{
-        max-height: clamp(340px, 70vw, 520px);
-        -webkit-mask-image: linear-gradient(180deg,#000 0 94%, transparent 100%);
-                mask-image: linear-gradient(180deg,#000 0 94%, transparent 100%);
-      }
+      .s7__img{ max-height: clamp(340px, 70vw, 520px); -webkit-mask-image: linear-gradient(180deg,#000 0 94%, transparent 100%); mask-image: linear-gradient(180deg,#000 0 94%, transparent 100%); }
       .s7__text{ order:2; text-align:center; }
       .s7__eye{ display:none; }
       .s7__lead, .s7__body{ margin-left:auto; margin-right:auto; }
     }
 
-    /* ======== SEÇÃO 8 — COMO FUNCIONA (INCORPORADA) ======== */
+    /* ======== SEÇÃO 8 — COMO FUNCIONA (já no código original) ======== */
     .comoFunciona{
       position:relative;
       background:linear-gradient(135deg,#070d15,#0c1622);
@@ -683,11 +409,7 @@
       line-height:38px;
       color:var(--blue-soft);
     }
-    .comoFunciona h3 b{
-      color:var(--white);
-      text-transform:uppercase;
-      font-weight:900;
-    }
+    .comoFunciona h3 b{ color:var(--white); text-transform:uppercase; font-weight:900; }
     .comoFunciona .centro ol{
       display:grid;
       grid-template-columns: calc(50% - 10px) calc(50% - 10px);
@@ -696,9 +418,7 @@
       list-style:none;
       padding:0;
     }
-    @media(max-width:900px){
-      .comoFunciona .centro ol{ grid-template-columns:1fr; gap:120px 0; margin:120px 0 72px; }
-    }
+    @media(max-width:900px){ .comoFunciona .centro ol{ grid-template-columns:1fr; gap:120px 0; margin:120px 0 72px; } }
     .comoFunciona ol li{
       position:relative;
       padding:58px 10.5% 77px;
@@ -707,112 +427,46 @@
       border-radius:12px;
       color:var(--white);
     }
-    .comoFunciona ol li h4{
-      margin:20px 0 10px;
-      text-transform:uppercase;
-      font-family:'League Spartan',sans-serif;
-      font-weight:800;
-      font-size:38px;
-      line-height:38px;
-    }
-    .comoFunciona ol li p{
-      margin:0;
-      opacity:.9;
-      font-size:17px;
-      line-height:1.55;
-    }
-    .numero{
-      position:absolute;
-      bottom:calc(100% - 22px);
-      left:62px;
-      display:flex; align-items:center; justify-content:center;
-      width:60px; height:90px;
-      font-family:'League Spartan',sans-serif;
-      font-size:40px; font-weight:800;
-      background:var(--blue);
-      border:2px solid var(--blue-soft);
-      border-radius:12px;
-      color:#fff;
-    }
-    .linha{
-      height:2px;
-      background:var(--blue-soft);
-      max-width:600px;
-      margin:0 auto 14px;
-    }
+    .comoFunciona ol li h4{ margin:20px 0 10px; text-transform:uppercase; font-family:'League Spartan',sans-serif; font-weight:800; font-size:38px; line-height:38px; }
+    .comoFunciona ol li p{ margin:0; opacity:.9; font-size:17px; line-height:1.55; }
+    .numero{ position:absolute; bottom:calc(100% - 22px); left:62px; display:flex; align-items:center; justify-content:center;
+      width:60px; height:90px; font-family:'League Spartan',sans-serif; font-size:40px; font-weight:800; background:var(--blue);
+      border:2px solid var(--blue-soft); border-radius:12px; color:#fff; }
+    .linha{ height:2px; background:var(--blue-soft); max-width:600px; margin:0 auto 14px; }
     .cta-center{ display:flex; justify-content:center; }
     .botaoCTA{
-      position:relative;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:12px;
-      padding:16px 96px 16px 26px;
-      background:linear-gradient(90deg,var(--blue),var(--blue-soft));
-      color:#001521;
-      font-weight:900;
-      text-transform:uppercase;
-      border-radius:999px;
-      font-size:16px;
-      width:max-content;
+      position:relative; display:inline-flex; align-items:center; justify-content:center; gap:12px;
+      padding:16px 96px 16px 26px; background:linear-gradient(90deg,var(--blue),var(--blue-soft)); color:#001521;
+      font-weight:900; text-transform:uppercase; border-radius:999px; font-size:16px; width:max-content;
     }
     .botaoCTA .arrow-left{ font-weight:700; }
     .botaoCTA::after{
-      content:"→";
-      position:absolute;
-      right:16px; top:50%; transform:translateY(-50%);
-      width:60px; height:36px; border-radius:999px;
-      background:#fff; color:#4a1130; display:flex; align-items:center; justify-content:center; font-weight:800;
+      content:"→"; position:absolute; right:16px; top:50%; transform:translateY(-50%);
+      width:60px; height:36px; border-radius:999px; background:#fff; color:#4a1130; display:flex; align-items:center; justify-content:center; font-weight:800;
     }
 
-    /* ======== SEÇÃO 9 — QUEM ESTÁ POR TRÁS (classes hmr-s10) ======== */
-    .hmr-s10{
-      position:relative; isolation:isolate;
-      padding:clamp(56px,7vw,96px) 0;
-      border-top:1px solid rgba(255,255,255,.08);
-      border-bottom:1px solid rgba(255,255,255,.08);
-      background:
-        radial-gradient(1200px 600px at 100% -10%, rgba(0,162,255,.10), transparent 60%),
-        linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.70));
-    }
-    .hmr-s10__wrap{
-      display:grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap:clamp(16px,4vw,42px);
-      align-items:stretch;
-    }
+    /* ======== SEÇÃO 9 — QUEM ESTÁ POR TRÁS ======== */
+    .hmr-s10{ position:relative; isolation:isolate; padding:clamp(56px,7vw,96px) 0;
+      border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08);
+      background: radial-gradient(1200px 600px at 100% -10%, rgba(0,162,255,.10), transparent 60%),
+                  linear-gradient(180deg, rgba(0,0,0,.85), rgba(0,0,0,.70)); }
+    .hmr-s10__wrap{ display:grid; grid-template-columns: 1.05fr 1fr; gap:clamp(16px,4vw,42px); align-items:stretch; }
     .hmr-s10__figure{ position:relative; border-radius:18px; overflow:hidden; }
     .hmr-s10__image{
-      position:relative;
-      height:100%;
-      min-height:520px;
-      background:
-        linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.40) 40%, rgba(0,0,0,.15) 70%, rgba(0,0,0,0) 100%),
-        url('assets/images/escritorio.png') center/cover no-repeat;
-      filter:saturate(105%);
-      box-shadow:0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.10);
+      position:relative; height:100%; min-height:520px;
+      background: linear-gradient(90deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.40) 40%, rgba(0,0,0,.15) 70%, rgba(0,0,0,0) 100%),
+                  url('assets/images/escritorio.png') center/cover no-repeat;
+      filter:saturate(105%); box-shadow:0 20px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.10);
     }
     .hmr-s10__content{ position:relative; padding:clamp(8px,1.2vw,10px) 0; }
-    .hmr-s10__title{
-      font-family:"League Spartan",sans-serif;
-      font-weight:900; letter-spacing:.2px; line-height:1.08;
-      font-size:clamp(26px,4.6vw,42px);
-      margin:0 0 clamp(16px,2.2vw,22px);
-      color:var(--white);
-    }
+    .hmr-s10__title{ font-family:"League Spartan",sans-serif; font-weight:900; letter-spacing:.2px; line-height:1.08; font-size:clamp(26px,4.6vw,42px);
+      margin:0 0 clamp(16px,2.2vw,22px); color:var(--white); }
     .hmr-s10__title .hl{ color:var(--blue); }
     .hmr-s10__body{ display:grid; gap:clamp(10px,1.8vw,14px); }
-    .hmr-s10__body p{
-      font-size:clamp(14px,1.85vw,17px);
-      line-height:1.7;
-      color:rgba(255,255,255,.95);
-    }
+    .hmr-s10__body p{ font-size:clamp(14px,1.85vw,17px); line-height:1.7; color:rgba(255,255,255,.95); }
     .hmr-s10__body .em{ color:var(--blue); font-weight:800; }
     .hmr-s10__body strong{ color:#fff; font-weight:800; }
-    .hmr-s10__mark{
-      position:absolute; right:18px; top:18px; opacity:.10; pointer-events:none;
-      filter:drop-shadow(0 10px 30px rgba(0,0,0,.35));
-    }
+    .hmr-s10__mark{ position:absolute; right:18px; top:18px; opacity:.10; pointer-events:none; filter:drop-shadow(0 10px 30px rgba(0,0,0,.35)); }
     .hmr-s10__mark img{ width:120px; height:auto; display:block; }
     @media (max-width:980px){
       .hmr-s10__wrap{ grid-template-columns:1fr; }
@@ -820,6 +474,54 @@
       .hmr-s10__content{ padding-top:6px; }
       .hmr-s10__mark{ right:6px; top:-6px; }
     }
+
+    /* ===== RODAPÉ ===== */
+    .hmr-footer{ position:relative; isolation:isolate; padding:24px 0 16px; border-top:1px solid rgba(255,255,255,.10);
+      background: radial-gradient(1000px 500px at -10% -20%, rgba(0,162,255,.10), transparent 60%),
+                  linear-gradient(180deg, rgba(0,0,0,.80), rgba(0,0,0,.65)); text-align:center; }
+    .hmr-footer__wrap{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; }
+    .hmr-footer__brand{ display:flex; flex-direction:column; align-items:center; gap:8px; }
+    .hmr-footer__logo{ width:40px; height:40px; border-radius:8px; object-fit:cover; }
+    .hmr-footer__name{ font-family:"League Spartan",sans-serif; font-weight:900; letter-spacing:.6px; line-height:1; }
+    .hmr-footer__tag{ font-size:12px; opacity:.85; }
+    .hmr-footer__social{ display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    .hmr-social{ display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:999px; background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.14); font-weight:700; transition:transform .15s ease, filter .15s ease, background .15s ease; }
+    .hmr-social svg{ width:20px; height:20px; display:block; }
+    .hmr-social:hover{ transform:translateY(-2px); filter:brightness(1.05); }
+    .hmr-social--ig:hover{ background:linear-gradient(90deg, #d6249f, #285AEB); }
+    .hmr-social--wa:hover{ background:linear-gradient(90deg, #25D366, #128C7E); }
+    .hmr-footer__bottom{ margin-top:18px; padding-top:12px; border-top:1px dashed rgba(255,255,255,.14); }
+    .hmr-footer__bottomWrap{ display:flex; flex-direction:column; align-items:center; gap:6px; font-size:12px; opacity:.9; }
+
+    /* ===== MODAL + FLOAT WHATS ===== */
+    /* modal container */
+    #modal-qualificacao{ position:fixed; inset:0; display:none; z-index:9999; }
+    #modal-qualificacao .backdrop{ position:absolute; inset:0; background:rgba(5,12,25,.65); backdrop-filter: blur(6px); }
+    #modal-qualificacao .modal{ position:relative; max-width:860px; margin:4vh auto; background:#0f172a; border:1px solid rgba(255,255,255,.08);
+      border-radius:16px; box-shadow:0 20px 60px rgba(0,0,0,.45); overflow:hidden; }
+    #modal-qualificacao .modal-head{ display:flex; justify-content:space-between; align-items:center; padding:14px 16px; border-bottom:1px solid rgba(255,255,255,.08); }
+    #modal-qualificacao .modal-head strong{ color:#e7f1fb; font:600 16px/1.2 Inter,system-ui,Segoe UI,Arial; }
+    #modal-qualificacao .close{ background:transparent; border:0; color:#c7d7ea; font-size:22px; cursor:pointer; line-height:1; }
+    #modal-qualificacao .modal-body{ max-height:76vh; overflow:auto; padding:16px; }
+
+    /* flutuante Whats */
+    #whatsFloat{ position:fixed; right:18px; bottom:18px; z-index:9998; display:inline-flex; align-items:center; justify-content:center;
+      width:60px; height:60px; border-radius:50%; background:#25D366; box-shadow:0 10px 24px rgba(0,0,0,.25); text-decoration:none; }
+    #whatsFloat svg{ width:30px; height:30px; fill:#fff; }
+
+    /* formulário interno do modal (estilização leve para não conflitar) */
+    #hammerForm label{display:block; font-size:14px; color:#9fb3c8; margin:8px 0 6px}
+    #hammerForm input,#hammerForm select,#hammerForm textarea{
+      width:100%; padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,.12);
+      background:#0b1a2e; color:#e7f1fb; outline:none;
+    }
+    #hammerForm .grid{display:grid; gap:12px}
+    @media(min-width:720px){ #hammerForm .grid{ grid-template-columns:1fr 1fr } .span2{ grid-column: span 2 } }
+    #hammerForm .btn{ appearance:none; border:0; cursor:pointer; padding:12px 16px; border-radius:12px; font-weight:700;
+      background:linear-gradient(180deg, #17b1ff, #0ea5ff); color:#062033; box-shadow:0 6px 16px rgba(14,165,255,.35) }
+    #hammerForm .btn.secondary{background:#142239; color:#e7f1fb; border:1px solid rgba(255,255,255,.12)}
+    #hammerForm small{color:#7ea2c8}
   </style>
 </head>
 <body>
@@ -834,12 +536,14 @@
           <div class="slogan">Sua presença digital, construída para vencer.</div>
         </div>
       </div>
-      <nav class="menu">
+
+      <nav class="menu" id="mainMenu">
         <a href="#solucao" class="btn btn-alt">Como funciona</a>
-        <a href="#form" class="btn btn-primary">Quero crescer meu negócio</a>
+        <a href="#form" class="btn btn-primary js-falar-especialista">Quero crescer meu negócio</a>
       </nav>
-      <button class="menu-toggle" aria-label="Abrir menu">
-        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainMenu">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
       </button>
@@ -860,7 +564,7 @@
           crescimento previsível, mais clientes e mais vendas para o seu negócio.
         </p>
         <div class="hero-cta">
-          <a href="#form" class="btn btn-primary">Quero crescer meu negócio</a>
+          <a href="#form" class="btn btn-primary js-falar-especialista">Quero crescer meu negócio</a>
           <a href="#depoimentos" class="btn btn-alt">Ver resultados de clientes</a>
         </div>
       </div>
@@ -884,7 +588,7 @@
           <article class="hmr-oferta__card">
             <div class="hmr-oferta__card-inner">
               <span class="hmr-oferta__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
                   <path d="M16 16l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
                 </svg>
@@ -896,7 +600,7 @@
           <article class="hmr-oferta__card">
             <div class="hmr-oferta__card-inner">
               <span class="hmr-oferta__icon" aria-hidden="true">
-                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
                   <path d="M28 10c-7 0-12 5-12 12 0 1 .1 2 .3 3C13 26 10 29 10 33c0 4 3 7 7 7h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                   <path d="M36 10c7 0 12 5 12 12 0 1-.1 2-.3 3 3-.9 6 2 6 6s-3 7-7 7h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                   <path d="M24 22v18M32 18v23M40 22v18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -909,7 +613,7 @@
           <article class="hmr-oferta__card">
             <div class="hmr-oferta__card-inner">
               <span class="hmr-oferta__icon" aria-hidden="true">
-                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
                   <circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
                   <path d="M26 40h10c4 0 6-2 6-5s-2-5-6-5h-6m0 0h9c3 0 5-2 5-5s-2-5-5-5h-10M32 18v28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
@@ -920,7 +624,7 @@
         </div>
 
         <div class="hmr-oferta__cta">
-          <a href="#form" class="btn btn-primary">Quero meu diagnóstico gratuito</a>
+          <a href="#form" class="btn btn-primary js-falar-especialista">Quero meu diagnóstico gratuito</a>
         </div>
       </div>
     </div>
@@ -943,17 +647,14 @@
             <h3>Já investe em tráfego pago</h3>
             <p>…ou pretende investir nos próximos meses.</p>
           </article>
-
           <article class="hmr-s3__card">
             <h3>Sente que suas campanhas</h3>
             <p>…não estão entregando todo o potencial.</p>
           </article>
-
           <article class="hmr-s3__card">
             <h3>Busca previsibilidade e clareza</h3>
             <p>…para tomar decisões de marketing.</p>
           </article>
-
           <article class="hmr-s3__card hmr-s3__note">
             <h4>Nota de qualificação</h4>
             <p>Não importa o porte da sua empresa: se você investe em tráfego pago, já pode contar com a Hammer.</p>
@@ -990,7 +691,7 @@
         </div>
 
         <div class="hmr-s4__cta">
-          <a href="#form" class="hmr-s4__btn">FALAR COM UM ESPECIALISTA →</a>
+          <a href="#form" class="hmr-s4__btn js-falar-especialista">FALAR COM UM ESPECIALISTA →</a>
         </div>
       </div>
     </div>
@@ -1003,7 +704,6 @@
         <div class="hmr-s5__badge" aria-hidden="true">
           <img src="assets/images/hammer-mark-white.svg" alt="">
         </div>
-
         <div class="hmr-s5__pill">
           <p class="hmr-s5__text">
             Se você sente que seus anúncios ainda não entregam todo o potencial, é hora de colocar a Hammer para analisar seus resultados com olhar profissional.
@@ -1016,15 +716,12 @@
   <!-- SEÇÃO 6 — Fluxograma -->
   <section class="hmr-s6" id="secao-6">
     <div class="container hmr-s6__wrap">
-
-      <!-- Título -->
       <div class="hmr-s6__titleWrap" id="s6-title">
         <h2 class="hmr-s6__title">Você já parou para <span class="hl">pensar…</span></h2>
         <div class="hmr-s6__subtitle"></div>
         <span class="pin hmr-s6__pinTop" id="s6-pin-top"></span>
       </div>
 
-      <!-- SVG (linhas do DESKTOP) -->
       <svg class="hmr-s6__svg" id="s6-svg" height="240" aria-hidden="true">
         <defs>
           <linearGradient id="s6-grad" x1="0" x2="1" y1="0" y2="0">
@@ -1040,7 +737,6 @@
         <circle id="s6-dot-3" class="hmr-s6__dot" r="6"></circle>
       </svg>
 
-      <!-- Cards -->
       <div class="hmr-s6__grid" id="s6-grid">
         <article class="hmr-s6__card" id="s6-card-1">
           <div class="hmr-s6__head">
@@ -1093,30 +789,23 @@
       <p class="hmr-s6__note2">
         Uma falha escondida ou uma oportunidade não explorada <span class="em">que está drenando o seu investimento todos os dias</span>.
       </p>
-
     </div>
   </section>
 
   <!-- SEÇÃO 7 — Novo olhar -->
   <section class="s7" aria-labelledby="s7-title">
-    <!-- Marca Hammer -->
     <div class="s7__mark" aria-hidden="true">
       <img src="assets/images/hammer-mark-white.svg" alt="">
     </div>
 
     <div class="s7__wrap">
-      <!-- ESQUERDA: especialista -->
       <figure class="s7__figure">
         <img class="s7__img" src="assets/images/especialista1.png" alt="Especialista Hammer">
       </figure>
 
-      <!-- DIREITA: copy -->
       <div class="s7__text">
-        <!-- olho decorativo atrás do texto (desktop) -->
         <svg class="s7__eye" viewBox="0 0 900 420" aria-hidden="true">
-          <path d="M60 210
-                   C220 60, 680 60, 840 210
-                   C680 360, 220 360, 60 210 Z" />
+          <path d="M60 210 C220 60, 680 60, 840 210 C680 360, 220 360, 60 210 Z" />
           <circle cx="450" cy="210" r="60" />
         </svg>
 
@@ -1135,7 +824,6 @@
       </div>
     </div>
 
-    <!-- faixa inferior -->
     <div class="s7__bar" aria-hidden="true"></div>
   </section>
 
@@ -1170,23 +858,18 @@
       <div class="linha"></div>
 
       <div class="cta-center">
-        <a href="#form" class="botaoCTA">AGENDAR MINHA CONSULTORIA <span class="arrow-left">←</span></a>
+        <a href="#form" class="botaoCTA js-falar-especialista">AGENDAR MINHA CONSULTORIA <span class="arrow-left">←</span></a>
       </div>
     </div>
   </section>
 
-
-
-
   <!-- ===== SEÇÃO 9 — QUEM ESTÁ POR TRÁS ===== -->
   <section class="hmr-s10" aria-labelledby="hmr-s10-title">
     <div class="container hmr-s10__wrap">
-      <!-- Imagem à esquerda -->
       <figure class="hmr-s10__figure" aria-hidden="true">
         <div class="hmr-s10__image"></div>
       </figure>
 
-      <!-- Texto à direita -->
       <div class="hmr-s10__content">
         <h2 id="hmr-s10-title" class="hmr-s10__title">
           Quem está por trás da <span class="hl">HAMMER?</span>
@@ -1224,6 +907,172 @@
       </div>
     </div>
   </section>
+
+  <!-- === MODAL: Formulário de Qualificação HAMMER === -->
+  <div id="modal-qualificacao" aria-hidden="true">
+    <div class="backdrop"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Diagnóstico gratuito — HAMMER">
+      <div class="modal-head">
+        <strong>Diagnóstico gratuito — HAMMER</strong>
+        <button class="close" id="closeModalQuali" aria-label="Fechar">×</button>
+      </div>
+      <div class="modal-body">
+        <!-- FORM -->
+        <form id="hammerForm" autocomplete="on">
+          <div class="grid">
+            <div class="span2">
+              <label for="nome">Seu nome</label>
+              <input id="nome" name="nome" type="text" placeholder="Ex.: Ana Costa" required>
+            </div>
+
+            <div>
+              <label for="whats">WhatsApp</label>
+              <input id="whats" name="whats" type="tel" inputmode="numeric" placeholder="(DDD) 9XXXX-XXXX" required>
+              <small>Usaremos só para retorno do diagnóstico.</small>
+            </div>
+
+            <div>
+              <label for="email">E-mail (opcional)</label>
+              <input id="email" name="email" type="email" placeholder="voce@empresa.com">
+            </div>
+
+            <div>
+              <label for="segmento">Tipo de negócio</label>
+              <select id="segmento" name="segmento" required>
+                <option value="">Selecione…</option>
+                <option>Loja física</option><option>E-commerce</option>
+                <option>Prestador de serviços</option><option>Infoprodutor</option>
+                <option>Local (restaurante, clínica etc.)</option><option>Outro</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="midias">Já anuncia em quais mídias?</label>
+              <select id="midias" name="midias" required>
+                <option value="">Selecione…</option>
+                <option>Meta Ads (Facebook/Instagram)</option>
+                <option>Google Ads</option><option>Meta + Google</option>
+                <option>Outra</option><option>Nenhuma (vou começar)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="orcamento">Investimento mensal em anúncios</label>
+              <select id="orcamento" name="orcamento" required>
+                <option value="">Selecione…</option>
+                <option>Até R$ 1.000</option><option>R$ 1.000 — R$ 3.000</option>
+                <option>R$ 3.000 — R$ 7.000</option><option>R$ 7.000 — R$ 15.000</option>
+                <option>Acima de R$ 15.000</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="objetivo">Objetivo principal</label>
+              <select id="objetivo" name="objetivo" required>
+                <option value="">Selecione…</option>
+                <option>Vender mais (e-commerce)</option><option>Gerar leads (serviços)</option>
+                <option>Agendar visitas/consultas</option><option>Reconhecimento de marca</option>
+                <option>Outro</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="dor">Maior dificuldade hoje</label>
+              <select id="dor" name="dor" required>
+                <option value="">Selecione…</option>
+                <option>Invisto e não retorno</option><option>Falta tempo/gestão</option>
+                <option>Criativos que não convertem</option><option>Funil e qualificação de lead</option>
+                <option>Vou começar e não sei como</option>
+              </select>
+            </div>
+
+            <div class="span2">
+              <label for="links">Site/Instagram (opcional)</label>
+              <input id="links" name="links" type="text" placeholder="https://meusite.com | @perfil">
+            </div>
+
+            <div>
+              <label for="quando">Quando quer começar?</label>
+              <select id="quando" name="quando" required>
+                <option value="">Selecione…</option>
+                <option>Imediato</option><option>Esta semana</option>
+                <option>Este mês</option><option>Estou avaliando</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="horario">Melhor horário</label>
+              <select id="horario" name="horario">
+                <option>Manhã</option><option>Tarde</option><option>Noite</option><option>Indiferente</option>
+              </select>
+            </div>
+
+            <div class="span2">
+              <label for="obs">Contexto rápido (opcional)</label>
+              <textarea id="obs" name="obs" placeholder="Conte em 1–2 frases o que você espera do diagnóstico."></textarea>
+            </div>
+
+            <div class="span2" style="display:flex; align-items:center; gap:10px">
+              <input id="lgpd" type="checkbox" required style="width:auto; accent-color:#0ea5ff">
+              <label for="lgpd" style="margin:0">Concordo em ser contactado pela HAMMER (LGPD).</label>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px">
+            <button type="submit" class="btn">Enviar no WhatsApp</button>
+            <button type="button" class="btn secondary" id="copyBtn" title="Se o WhatsApp não abrir, copie a mensagem">Copiar mensagem</button>
+            <small id="status"></small>
+          </div>
+        </form>
+        <!-- /FORM -->
+      </div>
+    </div>
+  </div>
+
+  <!-- === BOTÃO FLUTUANTE WHATSAPP (usando o SVG oficial do link informado) === -->
+  <a id="whatsFloat" aria-label="Falar no WhatsApp" href="#">
+    <!-- Troquei o ícone interno pelo arquivo oficial do Wikipedia, sem mexer no resto -->
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width="30" height="30" loading="lazy" />
+  </a>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="hmr-footer" aria-label="Rodapé do site">
+    <div class="container hmr-footer__wrap">
+      <div class="hmr-footer__brand">
+        <img src="assets/images/logo.png" alt="Logo Hammer" class="hmr-footer__logo">
+        <div>
+          <div class="hmr-footer__name">HAMMER</div>
+          <div class="hmr-footer__tag">Sua presença digital, construída para vencer.</div>
+        </div>
+      </div>
+
+      <nav class="hmr-footer__social" aria-label="Redes sociais">
+        <a class="hmr-social hmr-social--ig" href="https://www.instagram.com/agc.hammer/" target="_blank" rel="noopener" aria-label="Abrir Instagram da Hammer (abre em nova aba)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="17.5" cy="6.5" r="1.2" />
+          </svg>
+          <span>@agc.hammer</span>
+        </a>
+
+        <a class="hmr-social hmr-social--wa" href="https://wa.me/553899242454" target="_blank" rel="noopener" aria-label="Enviar mensagem no WhatsApp da Hammer (38) 9 9242-2454 (abre em nova aba)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 12a8.5 8.5 0 0 1-12.7 7.3L4 20l.8-3.6A8.5 8.5 0 1 1 20.5 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M9.2 8.9c-.2.4-.5 1.2.1 2.3.9 1.7 2.4 3 4.3 3.7.9.3 1.6.2 2.1-.2.3-.2.6-.6.8-1 .1-.3 0-.6-.3-.8l-1.5-.8c-.3-.1-.6-.1-.8.2l-.3.4c-.2.3-.5.3-.8.2-1-.4-1.8-1.1-2.3-2-.2-.3-.2-.6 0-.8l.3-.5c.2-.3.1-.6-.1-.8l-1.2-1.1c-.3-.2-.6-.2-.8.2Z" fill="currentColor"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="hmr-footer__bottom">
+      <div class="container hmr-footer__bottomWrap">
+        <small>© <span id="ano-atual"></span> HAMMER. Todos os direitos reservados.</small>
+        <small><strong></strong></small>
+      </div>
+    </div>
+  </footer>
 
   <!-- JS da Seção 6 (linhas do fluxograma) -->
   <script>
@@ -1264,7 +1113,6 @@
 
     function draw(){
       if (window.matchMedia('(max-width: 720px)').matches) return;
-
       const gridTop = topCenterOf(grid, wrap).y;
       const topPin  = centerOf(pinTop, wrap);
       const height  = Math.max(200, gridTop - topPin.y + 90);
@@ -1285,7 +1133,6 @@
 
         const d = `M ${startX},${startY} C ${c1x},${c1y} ${c2x},${c2y} ${endX},${endY}`;
         paths[i].setAttribute('d', d);
-
         dots[i].setAttribute('cx', endX);
         dots[i].setAttribute('cy', endY);
       });
@@ -1295,58 +1142,150 @@
     window.addEventListener('resize', () => { requestAnimationFrame(draw); });
   })();
   </script>
-  <!-- ===== RODAPÉ ===== -->
-  <footer class="hmr-footer" aria-label="Rodapé do site">
-    <div class="container hmr-footer__wrap">
-      <div class="hmr-footer__brand">
-        <img src="assets/images/logo.png" alt="Logo Hammer" class="hmr-footer__logo">
-        <div>
-          <div class="hmr-footer__name">HAMMER</div>
-          <div class="hmr-footer__tag">Sua presença digital, construída para vencer.</div>
-        </div>
-      </div>
-
-      <nav class="hmr-footer__social" aria-label="Redes sociais">
-        <!-- Instagram -->
-        <a class="hmr-social hmr-social--ig"
-           href="https://www.instagram.com/agc.hammer/"
-           target="_blank" rel="noopener"
-           aria-label="Abrir Instagram da Hammer (abre em nova aba)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-            <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-            <circle cx="17.5" cy="6.5" r="1.2" />
-          </svg>
-          <span>@agc.hammer</span>
-        </a>
-
-        <!-- WhatsApp -->
-        <a class="hmr-social hmr-social--wa"
-           href="https://wa.me/5538992422454"
-           target="_blank" rel="noopener"
-           aria-label="Enviar mensagem no WhatsApp da Hammer (38) 9 9242-2454 (abre em nova aba)">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.5 12a8.5 8.5 0 0 1-12.7 7.3L4 20l.8-3.6A8.5 8.5 0 1 1 20.5 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M9.2 8.9c-.2.4-.5 1.2.1 2.3.9 1.7 2.4 3 4.3 3.7.9.3 1.6.2 2.1-.2.3-.2.6-.6.8-1 .1-.3 0-.6-.3-.8l-1.5-.8c-.3-.1-.6-.1-.8.2l-.3.4c-.2.3-.5.3-.8.2-1-.4-1.8-1.1-2.3-2-.2-.3-.2-.6 0-.8l.3-.5c.2-.3.1-.6-.1-.8l-1.2-1.1c-.3-.2-.6-.2-.8.2Z" fill="currentColor"/>
-          </svg>
-          <span>WhatsApp</span>
-        </a>
-      </nav>
-    </div>
-
-    <div class="hmr-footer__bottom">
-      <div class="container hmr-footer__bottomWrap">
-        <small>© <span id="ano-atual"></span> HAMMER. Todos os direitos reservados.</small>
-        <small> <strong> </strong> </small>
-      </div>
-    </div>
-  </footer>
 
   <script>
     // Atualiza ano automaticamente
     document.getElementById('ano-atual').textContent = new Date().getFullYear();
+
+    // === CONFIGURAÇÕES ===
+    const DESTINO_WHATSAPP = "553899242454"; // <-- troque para o número oficial da HAMMER (DDI 55 + DDD + número, só dígitos)
+    const MENSAGEM_RAPIDA = "Oi! Vim pelo site da HAMMER e quero um diagnóstico gratuito 😊";
+
+    // === HELPERS ===
+    const qs = (s, root=document) => root.querySelector(s);
+    const qsa = (s, root=document) => Array.from(root.querySelectorAll(s));
+    const onlyDigits = (s) => (s||"").replace(/\D+/g,"");
+    function openWhatsApp(text){
+      const url = `https://wa.me/${DESTINO_WHATSAPP}?text=${encodeURIComponent(text)}`;
+      const w = window.open(url, "_blank", "noopener");
+      if(!w) window.location.href = url;
+    }
+    function copyToClipboard(text){
+      if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(text);
+      const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+      return Promise.resolve();
+    }
+
+    // === HEADER MOBILE: toggle menu ===
+    (function(){
+      const toggle = qs('#menuToggle');
+      const menu = qs('#mainMenu');
+      if(toggle && menu){
+        toggle.addEventListener('click', ()=>{
+          const open = menu.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        // fecha ao clicar em um link do menu em mobile
+        menu.addEventListener('click', (e)=>{
+          if(e.target.tagName === 'A' && menu.classList.contains('is-open')){
+            menu.classList.remove('is-open');
+            toggle.setAttribute('aria-expanded','false');
+          }
+        });
+      }
+    })();
+
+    // === MODAL CONTROL ===
+    const modal = qs("#modal-qualificacao");
+    const closeModal = qs("#closeModalQuali");
+    function showModal(){ modal.style.display = "block"; modal.setAttribute("aria-hidden","false"); document.body.style.overflow = "hidden"; }
+    function hideModal(){ modal.style.display = "none"; modal.setAttribute("aria-hidden","true"); document.body.style.overflow = ""; }
+    closeModal?.addEventListener("click", hideModal);
+    modal?.addEventListener("click", (e)=>{ if(e.target === modal || e.target.classList.contains('backdrop')) hideModal(); });
+    document.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && modal.style.display === "block") hideModal(); });
+
+    // === Abre modal nos botões com a classe .js-falar-especialista ===
+    qsa(".js-falar-especialista").forEach(btn=>{
+      btn.addEventListener("click",(e)=>{
+        e.preventDefault();
+        showModal();
+      });
+    });
+
+    // === BOTÃO FLUTUANTE: Whats rápido ===
+    const whatsFloat = qs("#whatsFloat");
+    whatsFloat?.addEventListener("click",(e)=>{
+      e.preventDefault();
+      openWhatsApp(MENSAGEM_RAPIDA);
+    });
+
+    // === SUBMISSÃO DO FORM PARA WHATSAPP ===
+    const form = qs("#hammerForm");
+    const statusEl = qs("#status");
+    const copyBtn = qs("#copyBtn");
+
+    function buildMessage(data){
+      const linhas = [
+        "*HAMMER | Solicitação de diagnóstico*",
+        "",
+        `*Nome:* ${data.nome}`,
+        `*WhatsApp:* ${data.whatsMask || data.whats}`,
+        data.email ? `*E-mail:* ${data.email}` : null,
+        "",
+        `*Tipo de negócio:* ${data.segmento}`,
+        `*Mídias atuais:* ${data.midias}`,
+        `*Investimento mensal:* ${data.orcamento}`,
+        `*Objetivo:* ${data.objetivo}`,
+        `*Maior dificuldade:* ${data.dor}`,
+        data.links ? `*Links:* ${data.links}` : null,
+        `*Quando começar:* ${data.quando}`,
+        `*Melhor horário:* ${data.horario}`,
+        data.obs ? `*Contexto:* ${data.obs}` : null,
+        "",
+        `_Form enviado pela landing da HAMMER_`
+      ].filter(Boolean);
+      return linhas.join("\n");
+    }
+
+    form?.addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const data = {
+        nome: qs("#nome").value.trim(),
+        whats: onlyDigits(qs("#whats").value),
+        whatsMask: qs("#whats").value.trim(),
+        email: qs("#email").value.trim(),
+        segmento: qs("#segmento").value,
+        midias: qs("#midias").value,
+        orcamento: qs("#orcamento").value,
+        objetivo: qs("#objetivo").value,
+        dor: qs("#dor").value,
+        links: qs("#links").value.trim(),
+        quando: qs("#quando").value,
+        horario: qs("#horario").value,
+        obs: qs("#obs").value.trim()
+      };
+      if(data.whats.length < 10){ alert("Informe um número de WhatsApp válido."); return; }
+      const msg = buildMessage(data);
+      openWhatsApp(msg);
+      setTimeout(hideModal, 300);
+    });
+
+    copyBtn?.addEventListener("click", async ()=>{
+      const data = {
+        nome: qs("#nome").value.trim() || "—",
+        whatsMask: qs("#whats").value.trim() || "—",
+        email: qs("#email").value.trim(),
+        segmento: qs("#segmento").value || "—",
+        midias: qs("#midias").value || "—",
+        orcamento: qs("#orcamento").value || "—",
+        objetivo: qs("#objetivo").value || "—",
+        dor: qs("#dor").value || "—",
+        links: qs("#links").value.trim(),
+        quando: qs("#quando").value || "—",
+        horario: qs("#horario").value || "—",
+        obs: qs("#obs").value.trim()
+      };
+      const msg = buildMessage(data);
+      try{
+        await copyToClipboard(msg);
+        statusEl.textContent = "Mensagem copiada. Se o WhatsApp não abrir, cole no chat.";
+        setTimeout(()=> statusEl.textContent="", 3500);
+      }catch{
+        statusEl.textContent = "Não foi possível copiar automaticamente.";
+        setTimeout(()=> statusEl.textContent="", 3500);
+      }
+    });
   </script>
-
-
 </body>
 </html>
